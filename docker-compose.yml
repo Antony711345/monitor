@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: ssh-monitor-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - PORT=5000
+    restart: unless-stopped
+    networks:
+      - ssh-monitor-network
+
+  frontend:
+    build: ./frontend
+    container_name: ssh-monitor-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - ssh-monitor-network
+
+networks:
+  ssh-monitor-network:
+    driver: bridge
